@@ -1,23 +1,60 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#08060b"><title>Luminous Peonies</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><meta name="theme-color" content="#000"><title>Peony Lightsilk</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#08060b;color:#f5dce8;font-family:Georgia,serif}canvas{display:block;width:100%;height:100%;touch-action:manipulation}.label{position:fixed;top:26px;left:28px;font:11px/1.7 ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase;color:#c59aaf;pointer-events:none}.label strong{display:block;color:#f4c8dc;font-size:13px;font-weight:400}.hint{position:fixed;bottom:22px;left:0;right:0;text-align:center;font:10px ui-monospace,monospace;letter-spacing:.14em;color:#a98b9d;pointer-events:none}.toggle{position:fixed;right:20px;top:20px;border:1px solid #d99abb66;border-radius:30px;background:#211421;color:#f5dce8;padding:10px 14px;font:10px ui-monospace,monospace;letter-spacing:.1em;cursor:pointer}.shade{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse,transparent 35%,#08060b99 100%)}@media(prefers-reduced-motion:reduce){.hint{display:none}}
-</style></head>
-<body><canvas id="art" aria-label="Three glowing pink peonies formed from luminous petals and flowing threads"></canvas>
-<div class="label"><strong>Luminous Peonies</strong>light · silk · bloom</div><button class="toggle" id="toggle">PAUSE</button><div class="shade"></div><div class="hint">TAP THE CANVAS TO RELEASE A LITTLE LIGHT</div>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000}canvas{display:block;width:100%;height:100%;object-fit:contain;background:#000}.controls{position:fixed;right:14px;top:14px;display:flex;gap:8px}.controls button{border:1px solid #b77c9b66;background:#080508cc;color:#f2c7d9;border-radius:30px;padding:9px 13px;font:10px ui-monospace,monospace;letter-spacing:.12em;backdrop-filter:blur(8px)}.credit{position:fixed;left:20px;bottom:18px;color:#d7cbd2;font:10px ui-monospace,monospace;letter-spacing:.1em;opacity:.7;pointer-events:none}
+</style></head><body><canvas id="c" aria-label="Three intricate luminous peonies made from glowing pink and white letters and flowing silk threads"></canvas><div class="controls"><button id="pause">PAUSE</button><button id="restart">RESTART</button></div><div class="credit">PEONY LIGHTSILK · AN ANIMATED STUDY IN LIGHT</div>
 <script>
-(()=>{const c=document.querySelector('#art'),x=c.getContext('2d'),btn=document.querySelector('#toggle');let w,h,d=1,t=0,last=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,bursts=[];
-const fs=[{x:.68,y:.2,r:.19,p:.3},{x:.27,y:.45,r:.17,p:2},{x:.66,y:.72,r:.2,p:4}],colors=['#541b3c','#8e315b','#c84e80','#ed83ad','#ffc0d8','#fff0f6'];
-function size(){d=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0)}addEventListener('resize',size);size();
-function glow(a,b,r,col,blur=10){x.save();x.shadowColor=col;x.shadowBlur=blur;x.fillStyle=col;x.beginPath();x.arc(a,b,r,0,Math.PI*2);x.fill();x.restore()}
-function stem(f,i){let a=f.x*w,b=f.y*h;x.save();x.strokeStyle='#71804c';x.lineWidth=5;x.lineCap='round';x.shadowColor='#a6b875';x.shadowBlur=12;x.beginPath();x.moveTo(a,b+f.r*Math.min(w,h)*.5);x.bezierCurveTo(a-30,b+100,a+(i-1)*60,h*.72,a+(i-1)*30,h*1.04);x.stroke();x.shadowBlur=0;for(let k=0;k<2;k++){let dir=(k?1:-1)*(i===1?-1:1),yy=b+h*(.22+k*.14);x.fillStyle='#3c583d';x.strokeStyle='#9bab6a';x.lineWidth=1.2;x.beginPath();x.moveTo(a,yy);x.quadraticCurveTo(a+dir*85,yy-45,a+dir*112,yy+9);x.quadraticCurveTo(a+dir*55,yy+34,a,yy);x.fill();x.stroke()}x.restore()}
-function flower(f,i){let cx=f.x*w,cy=f.y*h,s=f.r*Math.min(w,h)*1.48;x.save();x.translate(cx,cy);x.scale(s/200,s/200);x.scale(1+.018*Math.sin(t*.8+f.p),1+.018*Math.sin(t*.8+f.p));glow(0,0,68,'#812b50',35);
-for(let layer=0;layer<7;layer++){let n=layer<4?14:10,rad=105-layer*13,rx=27-layer*2,ry=76-layer*7;for(let j=0;j<n;j++){x.save();x.rotate(j/n*Math.PI*2+layer*.28+Math.sin(t*.3+f.p)*.02);x.translate(0,-rad);let g=x.createLinearGradient(-rx,0,rx,0);g.addColorStop(0,colors[Math.max(0,layer-1)]);g.addColorStop(.5,colors[Math.min(5,layer+1)]);g.addColorStop(1,colors[Math.min(5,layer+2)]);x.fillStyle=g;x.strokeStyle='#ffd6e744';x.lineWidth=1;x.shadowColor=colors[Math.min(5,layer+2)];x.shadowBlur=12;x.beginPath();x.moveTo(0,ry);x.bezierCurveTo(-rx*1.2,ry*.5,-rx*1.2,-ry*.6,0,-ry);x.bezierCurveTo(rx*1.2,-ry*.6,rx*1.2,ry*.5,0,ry);x.fill();x.stroke();x.restore()}}
-for(let j=0;j<95;j++){let a=j*2.399,r=8+Math.sqrt(j)*4;glow(Math.cos(a)*r,Math.sin(a)*r,1.2,'#ffcee1',5)}x.restore();stem(f,i)}
-function threads(f,i){let cx=f.x*w,cy=f.y*h;x.save();x.lineCap='round';for(let n=0;n<10;n++){let a=t*.2+n*.57+f.p,r=f.r*Math.min(w,h)*(1.12+n*.06);x.beginPath();x.moveTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r);x.bezierCurveTo(cx+Math.cos(a+1.5)*r*.7,cy+Math.sin(a+1.5)*r*.7,cx+Math.cos(a+2.5)*r,cy+Math.sin(a+2.5)*r,cx+Math.cos(a+3.3)*r*.55,cy+Math.sin(a+3.3)*r*.55);x.strokeStyle=n%3?'#d49ab522':'#ffd0e755';x.lineWidth=n%3?.7:1.2;x.shadowColor='#eaa2c6';x.shadowBlur=8;x.stroke()}x.restore()}
-function draw(){x.fillStyle='#08060b';x.fillRect(0,0,w,h);let bg=x.createRadialGradient(w*.5,h*.46,10,w*.5,h*.46,Math.max(w,h)*.75);bg.addColorStop(0,'#281322');bg.addColorStop(.5,'#140c17');bg.addColorStop(1,'#08060b');x.fillStyle=bg;x.fillRect(0,0,w,h);fs.forEach((f,i)=>{threads(f,i);flower(f,i)});for(let i=0;i<65;i++){let a=(Math.sin(i*91.7)*.5+.5)*w,b=(Math.sin(i*17.13+1)*.5+.5)*h;x.globalAlpha=.25+.55*(.5+.5*Math.sin(t*1.8+i));glow(a,b,1+(i%3)*.5,'#ffe5f0',7)}x.globalAlpha=1;bursts=bursts.filter(b=>t-b.t<1.2);bursts.forEach(b=>{let age=t-b.t;for(let j=0;j<18;j++){let a=j/18*Math.PI*2,r=age*100;glow(b.x+Math.cos(a)*r,b.y+Math.sin(a)*r,2*(1-age/1.2),'#ffd2e5',12)}})}
-function frame(now){if(!last)last=now;let dt=Math.min((now-last)/1000,.05);last=now;if(!paused)t+=dt;draw();requestAnimationFrame(frame)}c.addEventListener('pointerdown',e=>bursts.push({x:e.clientX,y:e.clientY,t}));btn.onclick=()=>{paused=!paused;btn.textContent=paused?'RESUME':'PAUSE'};requestAnimationFrame(frame)})();
+(()=>{'use strict';
+const canvas=document.querySelector('#c'),out=canvas.getContext('2d',{alpha:false});
+const W=540,H=960,base=document.createElement('canvas');base.width=W;base.height=H;const g=base.getContext('2d');
+const flowers=[{x:500,y:288,r:196,tilt:[-.10,-.58],spin:.5,phase:0},{x:207,y:556,r:180,tilt:[-.42,-.50],spin:2.1,phase:2.1},{x:528,y:792,r:206,tilt:[.08,-.16],spin:3.6,phase:3.6}];
+const layers=[[1,7,64,108],[.86,7,52,92],[.70,8,40,74],[.54,8,30,54],[.38,7,21,32],[.22,6,13,8],[.08,4,6,-18]];
+const pink=['#4a0c2e','#74183f','#a72e5b','#d94f7d','#f47fa7','#ffc0d5','#fff0f5'];
+const threads=[
+[0,[[700,395],[735,400],[690,455],[640,458],[598,432],[575,380]],16,26],
+[0,[[590,500],[625,520],[660,480],[600,440],[560,400]],9,34],
+[0,[[600,215],[650,232],[690,190],[688,128],[655,172],[640,215]],10,20],
+[0,[[480,150],[455,100],[420,80],[425,125],[440,160]],10,34],
+[0,[[540,170],[560,110],[610,78],[585,130],[560,180]],14,44],
+[0,[[400,180],[380,140],[410,128],[440,165],[500,180],[520,130],[508,110]],10,20],
+[0,[[330,260],[300,220],[330,175],[385,190],[430,240]],9,18],
+[0,[[325,330],[312,365],[345,400],[390,418],[402,455],[380,490]],12,22],
+[0,[[380,375],[400,425],[440,440],[462,500],[455,560]],16,48],
+[1,[[70,640],[20,600],[5,560],[60,552],[110,590]],12,24],
+[1,[[120,650],[60,690],[5,690],[0,645],[45,620],[95,640]],14,22],
+[1,[[60,520],[20,500],[45,455],[80,470],[95,510]],8,20],
+[1,[[160,450],[165,400],[215,385],[235,420],[270,440],[290,395],[265,365]],14,24],
+[1,[[250,390],[300,350],[330,400],[318,445]],10,26],
+[1,[[330,520],[385,500],[402,455],[370,430],[345,470]],11,18],
+[1,[[215,400],[230,340],[205,300],[180,340]],12,60],
+[1,[[255,615],[320,650],[365,600],[410,575],[405,545]],12,18],
+[2,[[390,712],[320,735],[240,748],[208,715],[230,670],[290,640]],20,30],
+[2,[[370,835],[335,795],[305,830],[250,800],[190,760],[140,775],[150,830],[195,850]],18,26],
+[2,[[345,800],[310,870],[255,880],[235,820],[185,795],[133,800]],12,20],
+[2,[[395,860],[330,830],[322,880],[290,930],[300,960]],16,44],
+[2,[[440,860],[410,800],[470,890],[440,960]],10,12],
+[2,[[560,960],[585,1025],[630,1030],[612,990],[660,960]],10,12],
+[2,[[480,560],[430,548],[400,590],[420,640],[385,690]],12,20],
+[2,[[500,560],[515,490],[490,440],[470,500]],16,66],
+[2,[[690,690],[735,650],[715,610],[670,650]],9,18]];
+const stems=[[[300,1900],[292,1500],[305,1260],[350,1050],[420,820],[455,560],[470,420],[496,305]],[[262,1900],[262,1500],[285,1260],[318,1080],[305,860],[245,680],[212,575]],[[318,1900],[300,1500],[318,1240],[350,1060],[400,930],[480,840],[525,800]]];
+let paused=false,elapsed=0,last=0,raf=0,cell=5,rows=0,cols=0,burst=[];
+const scale=.75,rand=(n)=>{let x=Math.sin(n*127.1+23)*43758.5453;return x-Math.floor(x)};
+function path(points){g.beginPath();g.moveTo(points[0][0]*scale,points[0][1]*scale);for(let i=1;i<points.length-1;i++){let mx=(points[i][0]+points[i+1][0])/2*scale,my=(points[i][1]+points[i+1][1])/2*scale;g.quadraticCurveTo(points[i][0]*scale,points[i][1]*scale,mx,my)}let p=points.at(-1);g.lineTo(p[0]*scale,p[1]*scale)}
+function petal(cx,cy,r,angle,layer,index,t){const len=r*(.46+.54*layer)*scale*(.94+.10*rand(index+layer*9)),half=len*.47*(1.15-.15*layer);const wave=t*.8+index*1.7;g.save();g.translate(cx,cy);g.rotate(angle);g.beginPath();g.moveTo(0,0);g.bezierCurveTo(-half*.8,-len*.22,-half*1.12,-len*.72,0,-len);g.bezierCurveTo(half*1.12,-len*.72,half*.8,-len*.22,0,0);const grad=g.createLinearGradient(-half,0,half,0);grad.addColorStop(0,pink[Math.max(0,Math.round(layer*5)-1)]);grad.addColorStop(.48,pink[Math.min(6,Math.round(layer*5)+1)]);grad.addColorStop(1,pink[Math.min(6,Math.round(layer*5)+2)]);g.fillStyle=grad;g.shadowColor='#ed76a7';g.shadowBlur=9;g.fill();g.shadowBlur=0;
+g.strokeStyle='rgba(255,211,231,.30)';g.lineWidth=.65;g.stroke();
+for(let vein=0;vein<3;vein++){g.beginPath();g.moveTo(0,-len*.12);g.quadraticCurveTo((vein-1)*half*.24,-len*.55,(vein-1)*half*.48,-len*.89);g.strokeStyle='rgba(255,205,226,'+(.12+vein*.025)+')';g.lineWidth=.5;g.stroke()}
+g.restore()}
+function drawFlower(f,i,t){let cx=f.x*scale,cy=f.y*scale,open=Math.min(1,Math.max(0,(t-.15-i*.24)/1.15));g.save();g.translate(cx,cy);g.rotate(f.spin*.12+Math.sin(t*.2+f.phase)*.018);g.scale(.7+.3*open,.7+.3*open);g.globalAlpha=.35;let halo=g.createRadialGradient(0,0,5,0,0,f.r*scale*1.5);halo.addColorStop(0,'#9d285b55');halo.addColorStop(1,'#00000000');g.fillStyle=halo;g.beginPath();g.arc(0,0,f.r*scale*1.5,0,Math.PI*2);g.fill();g.globalAlpha=1;
+for(let l=0;l<layers.length;l++){let [depth,count]=layers[l],offset=l%2*.23;for(let j=0;j<count;j++){let a=j/count*Math.PI*2+offset+l*.44+Math.sin(t*.23+f.phase)*.025;let spread=(1.0-depth)*.5;petal(0,0,f.r*(.52+.48*depth),a+spread,depth,j+i*31+l*11,t)}} 
+for(let j=0;j<105;j++){let a=j*2.399,r=5+Math.sqrt(j)*3.5;g.fillStyle=j%5?'#ffb4d0':'#fff0e4';g.shadowColor='#ff9fbd';g.shadowBlur=5;g.beginPath();g.arc(Math.cos(a)*r,Math.sin(a)*r, .65+(j%3)*.25,0,Math.PI*2);g.fill()}g.restore()}
+function drawThreads(t){threads.forEach((th,i)=>{let [fi,pts,n,spread]=th;for(let k=0;k<n;k++){let offset=(k-(n-1)/2)*spread/n;let p=pts.map((v,j)=>[v[0]+offset*Math.sin(j*.9+i),v[1]+offset*Math.cos(j*.8+i)]);path(p);g.strokeStyle=k%4===0?'rgba(255,220,238,.68)':'rgba(220,112,164,.28)';g.lineWidth=k%5===0?1.25:.55;g.shadowColor=k%4===0?'#ffc4dd':'#bd5c8b';g.shadowBlur=k%4===0?8:3;g.stroke()}});g.shadowBlur=0}
+function drawStems(t){stems.forEach((p,i)=>{path(p);g.strokeStyle='#566044';g.lineWidth=5.5;g.lineCap='round';g.shadowColor='#a7ad72';g.shadowBlur=10;g.stroke();g.shadowBlur=0;let f=flowers[i],cx=f.x*scale,cy=f.y*scale;for(let j=0;j<3;j++){let y=(f.y+230+j*85)*scale,dir=(j%2?1:-1)*(i===1?-1:1);g.beginPath();g.moveTo(cx,y);g.bezierCurveTo(cx+dir*35,y-30,cx+dir*75,y-54,cx+dir*105,y-12);g.quadraticCurveTo(cx+dir*48,y+24,cx,y);g.fillStyle='#1b3022';g.fill();g.strokeStyle='#7d9862';g.lineWidth=1;g.stroke();g.beginPath();g.moveTo(cx,y);g.quadraticCurveTo(cx+dir*52,y-7,cx+dir*101,y-12);g.stroke()}})}
+function drawSmoke(t){for(let i=0;i<18;i++){let x=(i*73+90)%540,y=(i*127+Math.sin(t*.6+i)*40)%960;g.beginPath();g.moveTo(x,y);g.bezierCurveTo(x-40,y-70,x+60,y-100,x+Math.sin(t+i)*45,y-175);g.strokeStyle='rgba(168,93,130,.055)';g.lineWidth=1+rand(i)*3;g.shadowColor='#a84c78';g.shadowBlur=15;g.stroke()}g.shadowBlur=0}
+function scene(t){g.fillStyle='#000';g.fillRect(0,0,W,H);drawSmoke(t);drawThreads(t);drawStems(t);flowers.forEach((f,i)=>drawFlower(f,i,t));for(let i=0;i<70;i++){let x=rand(i+5)*W,y=rand(i+93)*H,p=Math.pow(.5+.5*Math.sin(t*2.2+i*4),5);g.globalAlpha=p*.9;g.fillStyle='#fff0f7';g.shadowColor='#ffd1e4';g.shadowBlur=10;g.beginPath();g.arc(x,y,1+rand(i+20)*1.3,0,Math.PI*2);g.fill()}g.globalAlpha=1;g.shadowBlur=0;burst=burst.filter(b=>t-b.t<1.5);burst.forEach(b=>{let age=t-b.t;for(let j=0;j<25;j++){let a=j/25*Math.PI*2;g.fillStyle='#ffd0e4';g.globalAlpha=1-age/1.5;g.beginPath();g.arc(b.x/innerWidth*W+Math.cos(a)*age*80,b.y/innerHeight*H+Math.sin(a)*age*80,1.5,0,Math.PI*2);g.fill()}});g.globalAlpha=1}
+const glyphs=' .·:;!|ilr/\\-_=+*xozvYVJLTpeony';function ascii(){let cw=5,ch=8;const small=document.createElement('canvas');small.width=cols=Math.ceil(W/cw);small.height=rows=Math.ceil(H/ch);let s=small.getContext('2d');s.drawImage(base,0,0,cols,rows);let pix=s.getImageData(0,0,cols,rows).data;out.fillStyle='#000';out.fillRect(0,0,canvas.width,canvas.height);out.save();out.scale(canvas.width/cols,canvas.height/rows);out.font='bold 1px monospace';out.textBaseline='top';for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){let q=(y*cols+x)*4,rr=pix[q],gg=pix[q+1],bb=pix[q+2],lum=(rr*.3+gg*.59+bb*.11)/255;if(lum<.055)continue;let idx=Math.min(glyphs.length-1,Math.floor(lum*(glyphs.length-1)));let ch=glyphs[idx];out.fillStyle='rgb('+rr+','+gg+','+bb+')';out.fillText(ch,x,y)}out.restore()}
+function resize(){let d=Math.min(devicePixelRatio||1,2);canvas.width=Math.floor(innerWidth*d);canvas.height=Math.floor(innerHeight*d)}
+function frame(now){if(!last)last=now;let dt=Math.min((now-last)/1000,.05);last=now;if(!paused)elapsed+=dt;let t=elapsed<4?elapsed:4+((elapsed-4)%11);scene(t);ascii();raf=requestAnimationFrame(frame)}
+addEventListener('resize',resize);resize();canvas.addEventListener('pointerdown',e=>burst.push({x:e.clientX,y:e.clientY,t:elapsed}));document.querySelector('#pause').onclick=e=>{paused=!paused;e.target.textContent=paused?'RESUME':'PAUSE'};document.querySelector('#restart').onclick=()=>{elapsed=0;burst=[]};requestAnimationFrame(frame);
+})();
 </script></body></html>
